@@ -1,4 +1,8 @@
 /* ==== GENEL STİLLER ==== */
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: 'Segoe UI', Roboto, Arial, sans-serif;
   margin: 0;
@@ -15,7 +19,7 @@ body {
   max-width: 480px;
   width: 90%;
   background-color: #ffffff;
-  padding: 30px 25px 40px;
+  padding: 30px 25px 35px;
   border-radius: 16px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   text-align: center;
@@ -36,6 +40,7 @@ body {
   font-size: 26px;
   font-weight: 600;
   color: #2e3a59;
+  margin-top: 0;
   margin-bottom: 25px;
   letter-spacing: 0.5px;
   animation: fadeInDown 0.6s ease;
@@ -69,22 +74,6 @@ body {
   border-color: #4CAF50;
   box-shadow: 0 0 6px rgba(76, 175, 80, 0.3);
   outline: none;
-}
-
-/* ==== QR KOD ==== */
-#qrcode {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 25px;
-  
-}
-#qrcode:not(:empty) {
-  margin-top: 30px;
-  margin-bottom: 20px;
-}
-#qrcode img {
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
 /* ==== BUTONLAR ==== */
@@ -121,6 +110,23 @@ button.secondary:hover {
   background: linear-gradient(135deg, #7a7a7a, #4b4b4b);
 }
 
+/* ==== QR KOD (STANDART 25PX MESAFE) ==== */
+#qrcode {
+  display: flex;
+  justify-content: center;
+}
+
+#qrcode:not(:empty) {
+  margin-top: 25px;    /* Üst butonlarla standart 25px mesafe */
+  margin-bottom: 25px; /* Alttaki PDF butonuyla standart 25px mesafe */
+}
+
+#qrcode img,
+#qrcode canvas {
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
 /* Kaydet butonları */
 #saveBtns {
   display: none;
@@ -130,8 +136,7 @@ button.secondary:hover {
 #errorMessage {
   color: #e53935;
   font-size: 14px;
-  margin-top: 10px;
-  margin-bottom: 15px;
+  margin-top: 20px;
   display: none;
 }
 
@@ -168,7 +173,7 @@ footer strong {
 /* ==== RESPONSIVE ==== */
 @media (max-width: 500px) {
   .container {
-    padding: 20px;
+    padding: 25px 20px;
     max-width: 95%;
   }
 
